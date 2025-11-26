@@ -74,17 +74,17 @@ const BuySellForm = () => {
       const data = await res.json();
       if (data.success) {
         Swal.fire({
-          title: "✅ Success!",
+          title: " Success!",
           text: "Form submitted successfully!",
           icon: "success",
           confirmButtonText: "OK",
         }).then(() => {
-          window.location.reload(); // ✅ Refresh karega page
+          window.location.reload(); 
         });
         console.log("Saved Product:", data.product);
       } else {
         Swal.fire({
-          title: "❌ Error!",
+          title: " Error!",
           text: data.error,
           icon: "error",
           confirmButtonText: "Try Again",
@@ -93,7 +93,7 @@ const BuySellForm = () => {
     } catch (error) {
       console.error("Error submitting form:", error);
       Swal.fire({
-        title: "⚠️ Failed!",
+        title: " Failed!",
         text: "Something went wrong!",
         icon: "error",
         confirmButtonText: "OK",
@@ -225,7 +225,7 @@ const BuySellForm = () => {
         <div className="checkbox-group">
           <label>
             <input
-             
+
               type="checkbox"
               name="isOrganic"
               checked={formData.isOrganic}

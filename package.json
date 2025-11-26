@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+     "homepage": "/admin"
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.46.2",
@@ -24,9 +25,9 @@
     "twilio": "^5.9.0"
 
 
-    "twilio": "^5.9.0",
+    
 
-    "sweetalert2": "^11.23.0"
+    
 
 
   },

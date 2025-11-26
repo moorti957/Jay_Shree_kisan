@@ -58,8 +58,13 @@ const ProductDetail = () => {
           Type: <b>{product.type}</b>
         </p>
         <p>
-          Location: {product.district}, {product.state}
+          Location: <b>{product.district}, {product.state} </b>
         </p>
+        <p>
+          Comments: {product.comments}
+        </p>
+
+        
       </div>
     </div>
   );

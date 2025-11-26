@@ -125,7 +125,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* ✅ Logout Confirmation Popup */}
+      
       {showLogoutPopup && (
         <div className="popup-overlay">
           <div className="popup-box">

@@ -1,13 +1,14 @@
 import React from "react";
 import "./BrandPage.css";
 import { FaHome } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const BrandPage = () => {
   return (
     <div className="containers">
      <div className="breadcrumb">
       <span className="breadcrumb-item">
-        <FaHome className="home-icon" />
+        <Link to="/"><FaHome className="home-icon" /></Link>
         
       </span>
       <span className="breadcrumb-separator">|</span>

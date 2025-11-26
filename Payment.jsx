@@ -1,24 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import "./Payment.css"; // CSS file import
-
+import "./Payment.css";
 
 const Payment = () => {
   const location = useLocation();
-  const { plan } = location.state || {}; // plan data from TrendingPrices or Signup
-
+  const { plan } = location.state || {};
   const amount = plan ? plan.price.replace("₹", "") : "0";
   const currency = "INR";
 
- 
+  const [popupMessage, setPopupMessage] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
+
+  const showAlert = (msg) => {
+    setPopupMessage(msg);
+    setShowPopup(true);
+
+    setTimeout(() => {
+      setShowPopup(false);
+      setPopupMessage("");
+    }, 3000); // 3 seconds popup
+  };
+
   const handleRazorpay = async () => {
     if (!plan) {
-      alert("No plan selected!");
-      return;
+      return showAlert("No plan selected!");
     }
 
     try {
-      debugger
       const res = await fetch("http://localhost:5000/api/payment/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -28,7 +36,6 @@ const Payment = () => {
       const order = await res.json();
 
       const razorpayKey = 'rzp_live_RIxLixB8S7oATi';
-    
       const options = {
         key: razorpayKey,
         amount: order.amount,
@@ -37,8 +44,8 @@ const Payment = () => {
         description: plan.name,
         order_id: order.id,
         handler: async function (response) {
-            console.log(response);
-          alert(" Payment Successful!");
+          showAlert("Payment Successful!");
+          
           const verifyRes = await fetch("http://localhost:5000/api/payment/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -48,15 +55,15 @@ const Payment = () => {
           const verifyData = await verifyRes.json();
 
           if (verifyData.success) {
-            alert(" Payment Successful!");
+            showAlert("Payment Verified Successfully!");
           } else {
-            alert(" Payment Failed!");
+            showAlert("Payment Verification Failed!");
           }
         },
         prefill: {
-          name: "Dipanshu Sharma", 
-          email: "test@example.com",
-          contact: "9999999999",
+          name: "Dipanshu Sharma",
+          email: "dipanshusharma5334@gmail.com",
+          contact: "7976519723",
         },
         theme: { color: "#4f46e5" },
       };
@@ -65,7 +72,7 @@ const Payment = () => {
       rzp.open();
     } catch (error) {
       console.error("Payment error:", error);
-      alert("Something went wrong!");
+      showAlert("Something went wrong!");
     }
   };
 
@@ -77,7 +84,6 @@ const Payment = () => {
           Complete your payment to activate your premium plan
         </p>
 
-      
         <div className="order-summary">
           <div className="summary-row">
             <span>Plan</span>
@@ -93,17 +99,23 @@ const Payment = () => {
           </div>
         </div>
 
-       
         <button className="pay-button" onClick={handleRazorpay}>
           Pay with Razorpay
         </button>
 
-     
         <p className="payment-footer">
           🔒 Secure payment powered by Razorpay. Your details are safe.
-          
         </p>
       </div>
+
+      {/* ✅ Popup Modal */}
+      {showPopup && (
+        <div className="popup-overlay">
+          <div className="popup-message">
+            {popupMessage}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

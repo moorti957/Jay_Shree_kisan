@@ -76,6 +76,7 @@
 /* Scroll To Top Button */
 .scrollTop {
   position: fixed;
+  width: 45px;
   right: 20px;
   bottom: 20px;
   background: green;

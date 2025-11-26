@@ -11,6 +11,10 @@ import banner3 from './imgi_15_3-430x300.jpg'
 import product from './imgi_29_10-315x315.jpg'
 import banner_image from '../assets/imgi_29_10-315x315.jpg'
 import banner_image1 from '../assets/imgi_27_17-315x315.jpg'
+import banner_image3 from '../assets/graident-ai-robot-vectorart_78370-4114.jpg'
+import banner_image4 from '../assets/2 copy.png'
+import banner_image5 from '../assets/1.png'
+import banner_image6 from '../assets/Green and White Modern Business Card.png'
 
 
 
@@ -25,7 +29,11 @@ export const assets = {
     banner1,
     banner2,
     banner3,
-  product
+  product,
+  banner_image3,
+  banner_image4,
+  banner_image5,
+  banner_image6
 }
 
 export  const products = [

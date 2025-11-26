@@ -15,7 +15,7 @@ const CategoryPage = () => {
 
   return (
     <>
-      <Features/>
+      <Features />
       <div className="srch">
         <input
           type="text"
@@ -23,13 +23,13 @@ const CategoryPage = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <FiSearch className="icn"/>
+        <FiSearch className="icn" />
       </div>
       <div className="category-container">
-        {[...filteredCategories].sort((a,b)=>a.localeCompare(b)).map((item, index) => (
-          <button 
-            key={index} 
-            className="category-btn" 
+        {[...filteredCategories].sort((a, b) => a.localeCompare(b)).map((item, index) => (
+          <button
+            key={index}
+            className="category-btn"
             onClick={() => navigate(`/products/category/${item}`)}
           >
             {item}
