@@ -79,7 +79,6 @@ const App = () => {
           <Route path="/comments" element={<CommentModal />} />
           <Route path="/account" element={<MyAccount />} />
           <Route path="/festival" element={<FestivalGiftOffers/>} />
-           
 
 
         </Routes>
