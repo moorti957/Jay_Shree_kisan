@@ -5,7 +5,7 @@ const PopupModal = () => {
   const [isOpen, setIsOpen] = useState(true);
   const [dontShow, setDontShow] = useState(false);
   const [email, setEmail] = useState("");
-  const [name, setName] = useState(""); // 👈 नया state for name
+  const [name, setName] = useState(""); 
 
   const handleClose = () => {
     if (dontShow) {
@@ -20,7 +20,7 @@ const PopupModal = () => {
       const res = await fetch("http://localhost:5000/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name }), // 👈 नाम भी भेज रहे हैं
+        body: JSON.stringify({ email, name }), 
       });
 
       const data = await res.json();
@@ -53,7 +53,6 @@ const PopupModal = () => {
         <p>Subscribe our newsletters now and stay up-to-date with new collections</p>
 
         <form onSubmit={handleSubmit}>
-          {/* 👇 Name Input Field */}
           <input
             type="text"
             placeholder="Your name"
@@ -62,7 +61,7 @@ const PopupModal = () => {
             required
           />
 
-          {/* 👇 Email Input Field */}
+          
           <input
             type="email"
             placeholder="Your email address"

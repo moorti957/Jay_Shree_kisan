@@ -9,13 +9,11 @@ import Search from './Searchbar/Search'
 import Features from './category/Category'
 import ProductList from './CategoryData/ProductList'
 
-import TrendingPrices from './CategoryData/TrendingPrices'
+
 import AboutKisanDeals from './AboutKisanDeals/AboutKisanDeals'
-import LeftSideChat from './LeftSideChat/LeftSideChat';
-import AIChatWidget from './LeftSideChat/AIChatWidget';
-import AIChatLive from './LeftSideChat/AIChatLive';
-import AIChatPro from './LeftSideChat/AIChatPro';
+
 import AIChatProPlus from './LeftSideChat/AIChatProPlus';
+import AgriAIDoctorAdvanced from './Agriculture AI Doctor/AgricultureAI';
 
 
 const Home = () => {
@@ -59,7 +57,7 @@ const Home = () => {
       {/* <AIChatWidget/> */}
       {/* <AIChatLive/> */}
       {/* <AIChatPro/> */}
-      <AIChatProPlus/>
+      <AgriAIDoctorAdvanced/>
 
 
 
