@@ -53,10 +53,7 @@ const Home = () => {
       <Banner />
       <BlogSection />
       <AboutKisanDeals />
-      {/* <LeftSideChat/> */}
-      {/* <AIChatWidget/> */}
-      {/* <AIChatLive/> */}
-      {/* <AIChatPro/> */}
+    
       <AgriAIDoctorAdvanced/>
 
 

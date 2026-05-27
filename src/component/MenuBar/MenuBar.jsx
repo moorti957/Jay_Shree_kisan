@@ -10,39 +10,47 @@ import {
 import { Link } from "react-router-dom";
 import FestivalGiftOffers from "../FestivalGiftOffers/FestivalGiftOffers";
 
+// ✅ Import language tools
+import { useLanguage } from "../context/LanguageContext";
+import translations from "../translations/translations";
+
 const MenuBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [showCategory, setShowCategory] = useState(false);
-
-  // 👇 Scroll Show/Hide
   const [showMenuBar, setShowMenuBar] = useState(true);
 
+  // ✅ Global language state
+  const { language, setLanguage } = useLanguage();
+
+  // ✅ Helper function — kisi bhi text ko translate karo
+  const t = (section, key) => translations[section]?.[key]?.[language] || key;
+
+  // Scroll Show/Hide
   useEffect(() => {
     let lastScrollY = window.scrollY;
 
     const handleScroll = () => {
       if (window.scrollY > lastScrollY) {
-        // Scroll Down
         setShowMenuBar(false);
       } else {
-        // Scroll Up
         setShowMenuBar(true);
       }
-
       lastScrollY = window.scrollY;
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleSubmenu = (menu) => {
     setActiveSubmenu(activeSubmenu === menu ? null : menu);
+  };
+
+  // ✅ Language change handler
+  const handleLanguageChange = (e) => {
+    setLanguage(e.target.value);
   };
 
   return (
@@ -51,10 +59,7 @@ const MenuBar = () => {
         {/* Left */}
         <div className="menu-left">
           {/* Hamburger */}
-          <div
-            className="hamburger"
-            onClick={() => setIsOpen(!isOpen)}
-          >
+          <div className="hamburger" onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <FaTimes /> : <FaBars />}
           </div>
 
@@ -64,49 +69,47 @@ const MenuBar = () => {
               className="category-btn1"
               onClick={() => setShowCategory(!showCategory)}
             >
-              All Categories <FaChevronDown />
+              {t("menu", "allCategories")} <FaChevronDown />
             </button>
 
             {showCategory && (
               <div className="category-dropdown">
                 <Link to="/productpage">
-                  Vegetables & Fruits
+                  {t("categories", "vegFruits")}
                 </Link>
 
-                <Link to="/">Breads & Bakery</Link>
+                <Link to="/">
+                  {t("categories", "breadBakery")}
+                </Link>
 
                 {/* Breakfast */}
                 <div className="submenu-box">
-                  <button
-                    onClick={() => toggleSubmenu("breakfast")}
-                  >
-                    Breakfast & Dairy
+                  <button onClick={() => toggleSubmenu("breakfast")}>
+                    {t("categories", "breakfastDairy")}
                     <FaChevronRight />
                   </button>
 
                   {activeSubmenu === "breakfast" && (
                     <div className="submenu">
-                      <Link to="/">Milk</Link>
-                      <Link to="/">Butter</Link>
-                      <Link to="/">Cheese</Link>
+                      <Link to="/">{t("categories", "milk")}</Link>
+                      <Link to="/">{t("categories", "butter")}</Link>
+                      <Link to="/">{t("categories", "cheese")}</Link>
                     </div>
                   )}
                 </div>
 
                 {/* Juice */}
                 <div className="submenu-box">
-                  <button
-                    onClick={() => toggleSubmenu("juice")}
-                  >
-                    Fruits & Juice
+                  <button onClick={() => toggleSubmenu("juice")}>
+                    {t("categories", "fruitsJuice")}
                     <FaChevronRight />
                   </button>
 
                   {activeSubmenu === "juice" && (
                     <div className="submenu">
-                      <Link to="/">Apple Juice</Link>
-                      <Link to="/">Mango Juice</Link>
-                      <Link to="/">Fresh Fruits</Link>
+                      <Link to="/">{t("categories", "appleJuice")}</Link>
+                      <Link to="/">{t("categories", "mangoJuice")}</Link>
+                      <Link to="/">{t("categories", "freshFruits")}</Link>
                     </div>
                   )}
                 </div>
@@ -116,25 +119,11 @@ const MenuBar = () => {
 
           {/* Nav Links */}
           <ul className={`menu-links ${isOpen ? "active" : ""}`}>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-
-            <li>
-              <Link to="/special">Specials</Link>
-            </li>
-
-            <li>
-              <Link to="/contact">Contact</Link>
-            </li>
-
-            <li>
-              <Link to="/siteMap">Sitemap</Link>
-            </li>
-
-            <li>
-              <Link to="/brandPage">Brands</Link>
-            </li>
+            <li><Link to="/">{t("menu", "home")}</Link></li>
+            <li><Link to="/special">{t("menu", "specials")}</Link></li>
+            <li><Link to="/contact">{t("menu", "contact")}</Link></li>
+            <li><Link to="/siteMap">{t("menu", "sitemap")}</Link></li>
+            <li><Link to="/brandPage">{t("menu", "brands")}</Link></li>
           </ul>
         </div>
 
@@ -143,25 +132,23 @@ const MenuBar = () => {
           {/* Selects */}
           <div className="product-options">
             <select>
-              <option>Buyers</option>
-              <option>Sellers</option>
+              <option>{t("menu", "buyers")}</option>
+              <option>{t("menu", "sellers")}</option>
             </select>
 
-            <select>
-              <option>Language</option>
-              <option>English</option>
-              <option>Hindi</option>
-              <option>Gujarati</option>
+            {/* ✅ Language Selector — ab kaam karega */}
+            <select value={language} onChange={handleLanguageChange}>
+              <option value="English">English</option>
+              <option value="Hindi">हिंदी</option>
+              <option value="Tamil">தமிழ்</option>
+              <option value="Urdu">اردو</option>
             </select>
           </div>
 
           {/* Gift Button */}
-          <button
-            className="gift-btn"
-            onClick={() => setIsPopupOpen(true)}
-          >
+          <button className="gift-btn" onClick={() => setIsPopupOpen(true)}>
             <FaGift className="gift-icon" />
-            Festival Offers
+            {t("menu", "festivalOffers")}
           </button>
         </div>
       </nav>
